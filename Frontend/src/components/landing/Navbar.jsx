@@ -20,7 +20,7 @@ const Navbar = () => {
       {/* Brand */}
       <div className="flex items-baseline gap-0">
         <span className="font-serif italic text-[1.35rem] text-[#D97757] tracking-tight">
-          AlgoRetention
+          Ladderr 
         </span>
       </div>
 

@@ -6,7 +6,7 @@ const Footer = () => (
   <footer className="bg-[#1A1714] border-t border-white/[0.07] px-[6vw] pt-12 pb-7">
     <div className="flex justify-between flex-wrap gap-10 mb-12">
       <div>
-        <div className="font-serif italic text-[1.2rem] text-[#F3C4AE]">AlgoRetention</div>
+        <div className="font-serif italic text-[1.2rem] text-[#F3C4AE]">Ladderr</div>
         <p className="text-[12px] text-white/30 mt-1.5 max-w-[200px] leading-[1.6]">
           Spaced repetition for competitive programmers. Built by a developer, for developers.
         </p>
@@ -44,7 +44,7 @@ const Footer = () => (
     </div>
 
     <div className="border-t border-white/[0.07] pt-5 flex justify-between flex-wrap gap-2">
-      <p className="text-[11.5px] text-white/20">© 2026 AlgoRetention · Built by Ranjit Kumar Singh</p>
+      <p className="text-[11.5px] text-white/20">© 2026 Ladderr · Built by Ranjit Kumar Singh</p>
       <p className="text-[11.5px] text-white/20">Open source</p>
     </div>
   </footer>

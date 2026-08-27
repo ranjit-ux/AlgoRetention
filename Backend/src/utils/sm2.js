@@ -31,16 +31,7 @@ export const calculateSM2 = (
 
     // Update Easiness Factor
 
-    newEF =
-        newEF +
-        (
-            0.1 -
-            (5 - quality) *
-                (
-                    0.08 +
-                    (5 - quality) * 0.02
-                )
-        );
+    newEF = newEF + (0.1 - (5 - quality) * (0.08 +(5 - quality) * 0.02));
 
     if (newEF < 1.3) {
         newEF = 1.3;

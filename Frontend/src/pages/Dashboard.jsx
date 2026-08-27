@@ -62,8 +62,8 @@ const Dashboard = () => {
         {/* Right sidebar */}
         <div>
           <DueTodayList problems={dueProblems} />
-          {/* <QuickActions /> */}
-          <SupportCard/>
+          <QuickActions />
+          {/* <SupportCard/> */}
         </div>
 
       </div>

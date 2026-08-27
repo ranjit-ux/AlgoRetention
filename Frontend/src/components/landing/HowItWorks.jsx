@@ -1,5 +1,5 @@
 const steps = [
-  { num: "01", icon: "📝", title: "Solve a problem", desc: "Grind LeetCode. When you crack a problem, that's when AlgoRetention steps in." },
+  { num: "01", icon: "📝", title: "Solve a problem", desc: "Grind LeetCode. When you crack a problem, that's when Ladderr steps in." },
   { num: "02", icon: "💾", title: "Log it with notes", desc: "Save your approach, intuition, complexities and edge cases in under 60 seconds. Your future self will thank you." },
   { num: "03", icon: "🧠", title: "SM-2 schedules reviews", desc: "Our algorithm picks the exact day to surface each problem right before you'd forget it." },
   { num: "04", icon: "🎯", title: "Ace the interview", desc: "Patterns become instinct. Walk in with genuine retention, not last-minute cramming." },

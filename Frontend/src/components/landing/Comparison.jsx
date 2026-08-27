@@ -19,7 +19,7 @@ const Comparison = () => (
     <div className="text-center mb-14">
       <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.1em] uppercase text-[#D97757] mb-3">
         <span className="w-[18px] h-[1.5px] bg-[#D97757] rounded" />
-        Why AlgoRetention
+        Why Ladderr
       </div>
       <h2 className="font-serif text-[clamp(2rem,4vw,3.2rem)] leading-[1.08] mb-3">
         Solving isn't <em className="italic text-[#D97757]">enough.</em>
@@ -47,7 +47,7 @@ const Comparison = () => (
 
       {/* Good */}
       <div className="rounded-[20px] border border-green-200 bg-gradient-to-br from-green-50 to-[#FAFFF7] p-10">
-        <h3 className="text-[1.05rem] font-semibold mb-6">✅ <em className="italic text-[#D97757]">AlgoRetention</em> workflow</h3>
+        <h3 className="text-[1.05rem] font-semibold mb-6">✅ <em className="italic text-[#D97757]">Ladderr</em> workflow</h3>
         <div className="flex flex-col gap-3.5">
           {good.map(([plain, bold], i) => (
             <div key={i} className="flex items-start gap-2.5 text-[13.5px] text-[#7A736A]">

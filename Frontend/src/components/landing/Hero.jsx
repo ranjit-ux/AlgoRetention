@@ -79,7 +79,7 @@ const Hero = () => {
 
       {/* Sub */}
       <p className="text-[clamp(.95rem,1.6vw,1.1rem)] text-[#7A736A] max-w-[520px] mx-auto mb-10 font-light leading-[1.75] animate-fadeUp [animation-delay:200ms]">
-        Most programmers forget 80% of problems within a week. AlgoRetention schedules intelligent reviews using SM-2 so your hard-earned patterns never fade before the interview.
+        Most programmers forget 80% of problems within a week. Ladderr schedules intelligent reviews using SM-2 so your hard-earned patterns never fade before the interview.
       </p>
 
       {/* Google login */}

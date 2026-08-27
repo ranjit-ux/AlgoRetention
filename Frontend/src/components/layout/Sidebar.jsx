@@ -45,7 +45,7 @@ const Sidebar = () => {
     <aside className="w-[260px] bg-white border-r border-[#e8e4de] flex flex-col">
       <div className="p-6">
         <h1 className="text-2xl font-bold text-[#d97757]">
-          AlgoRetention
+          Ladderr
         </h1>
 
         <p className="text-sm text-gray-500 mt-1">
