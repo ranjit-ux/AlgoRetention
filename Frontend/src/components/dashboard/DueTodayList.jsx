@@ -1,74 +1,99 @@
-import { useNavigate } from "react-router-dom";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
 
-const diffColor = {
-  Easy: { bg: "#E4F5EF", text: "#085041" },
-  Medium: { bg: "#FDF1EB", text: "#712B13" },
-  Hard: { bg: "#FCEBEB", text: "#791F1F" },
+import { useNavigate } from "react-router-dom";
+import { ArrowRight, CheckCircle2, RefreshCw } from "lucide-react";
+
+const difficultyColors = {
+  Easy: "text-emerald-400",
+  Medium: "text-amber-400",
+  Hard: "text-rose-400",
 };
 
 const DueTodayList = ({ problems = [] }) => {
   const navigate = useNavigate();
+  const visibleProblems = problems.slice(0, 5);
 
   return (
-    <div className="bg-white border border-[#E4DDD5] rounded-[20px] p-5 mb-4">
-      <div className="flex items-center justify-between mb-4">
+    <section className="mb-9 min-w-0">
+      <div className="mb-4 flex items-end justify-between gap-3 border-b border-white/[0.08] pb-3">
         <div>
-          <div className="text-[13px] font-semibold text-[#1A1714]">Due today</div>
-          <div className="text-[11px] text-[#A89E95] mt-0.5">{problems.length} to review</div>
+          <p className="text-[10px] font-semibold tracking-[0.14em] text-[#c6f432]">
+            RETENTION QUEUE
+          </p>
+          <h2 className="mt-1 text-sm font-semibold text-white">
+            Due for revision
+          </h2>
+          <p className="mt-1 text-[10px] text-zinc-600">
+            {problems.length} {problems.length === 1 ? "problem" : "problems"} waiting
+          </p>
         </div>
+
         {problems.length > 0 && (
           <button
+            type="button"
             onClick={() => navigate("/revisions")}
-            className="flex items-center gap-1 text-[12px] font-medium text-[#D97757] hover:text-[#C4623F] transition-colors"
+            className="inline-flex shrink-0 items-center gap-1 text-[11px] text-zinc-500 transition hover:text-[#c6f432]"
           >
-            Start all <ArrowRight size={13} />
+            Open queue <ArrowRight size={12} />
           </button>
         )}
       </div>
 
       {problems.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-8 text-center">
-          <CheckCircle2 size={32} className="text-[#1A9970] mb-2 opacity-60" />
-          <div className="text-[13px] font-medium text-[#1A1714]">All caught up!</div>
-          <div className="text-[12px] text-[#A89E95] mt-1">Next revision due tomorrow.</div>
+        <div className="flex items-center gap-3 py-7">
+          <CheckCircle2 size={20} className="shrink-0 text-[#c6f432]" />
+          <div>
+            <p className="text-xs font-medium text-zinc-300">
+              All caught up
+            </p>
+            <p className="mt-1 text-[11px] text-zinc-600">
+              Your revision queue is clear.
+            </p>
+          </div>
         </div>
       ) : (
-        <div className="flex flex-col gap-2">
-          {problems.slice(0, 5).map((p) => {
-            const dc = diffColor[p.difficulty] || diffColor.Medium;
-            return (
-              <div
-                key={p._id}
-                onClick={() => navigate(`/revisions`)}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-[12px] hover:bg-[#F8F4EF] transition-colors cursor-pointer group"
+        <div>
+          {visibleProblems.map((problem, index) => (
+            <button
+              key={problem._id || problem.id || `${problem.title}-${index}`}
+              type="button"
+              onClick={() => navigate("/revisions")}
+              className="group flex w-full min-w-0 items-center gap-3 border-b border-white/[0.055] py-3 text-left transition hover:bg-white/[0.025]"
+            >
+              <span className="w-5 shrink-0 text-[10px] tabular-nums text-zinc-700">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+
+              <span className="min-w-0 flex-1 truncate text-xs font-medium text-zinc-300 transition group-hover:text-white">
+                {problem.title || "Untitled problem"}
+              </span>
+
+              <span
+                className={`shrink-0 text-[10px] ${
+                  difficultyColors[problem.difficulty] || "text-zinc-500"
+                }`}
               >
-                <span
-                  className="text-[10px] font-bold px-2 py-0.5 rounded-[6px] flex-shrink-0"
-                  style={{ background: dc.bg, color: dc.text }}
-                >
-                  {p.difficulty}
-                </span>
-                <span className="text-[13px] text-[#1A1714] flex-1 truncate font-medium">
-                  {p.title}
-                </span>
-                <span className="text-[11px] text-[#A89E95] flex-shrink-0 group-hover:text-[#D97757] transition-colors">
-                  Review →
-                </span>
-              </div>
-            );
-          })}
+                {problem.difficulty || "Unknown"}
+              </span>
+
+              <ArrowRight
+                size={12}
+                className="shrink-0 text-zinc-700 transition group-hover:text-[#c6f432]"
+              />
+            </button>
+          ))}
+
           {problems.length > 5 && (
             <button
+              type="button"
               onClick={() => navigate("/revisions")}
-              className="text-[12px] text-[#A89E95] hover:text-[#D97757] transition-colors mt-1 text-center"
+              className="mt-3 text-[11px] text-zinc-500 transition hover:text-[#c6f432]"
             >
-              +{problems.length - 5} more
+              +{problems.length - 5} more revisions →
             </button>
           )}
         </div>
       )}
-    </div>
+    </section>
   );
 };
 

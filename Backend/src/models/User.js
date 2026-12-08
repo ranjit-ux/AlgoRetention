@@ -66,6 +66,26 @@ const userSchema = new mongoose.Schema(
       default: 0,
       min: 0,
     },
+
+    targetCompanies: {
+      type: [
+          {
+              type: String,
+              trim: true,
+          },
+      ],
+      default: [],
+      validate: {
+          validator: (companies) =>
+              Array.isArray(companies) &&
+              companies.every(
+                  (company) =>
+                      typeof company === "string" &&
+                      company.trim().length > 0
+              ),
+          message: "Target companies must be non-empty strings.",
+      },
+    },
   },
   {
     timestamps: true,

@@ -1,83 +1,96 @@
+
 import { useNavigate } from "react-router-dom";
+import { ArrowUpRight, BookOpen } from "lucide-react";
 
-const diffColor = {
-  Easy: { bg: "#E4F5EF", text: "#085041" },
-  Medium: { bg: "#FDF1EB", text: "#712B13" },
-  Hard: { bg: "#FCEBEB", text: "#791F1F" },
-};
-
-const daysUntil = (dateStr) => {
-  if (!dateStr) return null;
-  const diff = Math.ceil((new Date(dateStr) - new Date()) / 86400000);
-  if (diff <= 0) return "Due";
-  if (diff === 1) return "1d";
-  return `${diff}d`;
+const difficultyColors = {
+  Easy: "text-emerald-400",
+  Medium: "text-amber-400",
+  Hard: "text-rose-400",
 };
 
 const RecentProblems = ({ problems = [] }) => {
   const navigate = useNavigate();
-
-  const display = problems.slice(0, 5);
-
-  // Fallback
-  const demo = [
-    { _id: "1", title: "Two Sum", difficulty: "Easy", nextReview: null },
-    { _id: "2", title: "Binary Tree Level Order", difficulty: "Medium", nextReview: new Date(Date.now() + 5 * 86400000) },
-    { _id: "3", title: "Coin Change", difficulty: "Medium", nextReview: new Date(Date.now() + 7 * 86400000) },
-    { _id: "4", title: "Merge Intervals", difficulty: "Medium", nextReview: new Date(Date.now() + 3 * 86400000) },
-  ];
-
-  const rows = display.length > 0 ? display : demo;
+  const rows = Array.isArray(problems) ? problems.slice(0, 5) : [];
 
   return (
-    <div className="bg-white border border-[#E4DDD5] rounded-[20px] p-5 mb-4">
-      <div className="flex items-center justify-between mb-4">
-        <div className="text-[13px] font-semibold text-[#1A1714]">Recent problems</div>
+    <section className="mb-9 min-w-0">
+      <div className="mb-4 flex items-end justify-between gap-3 border-b border-white/[0.08] pb-3">
+        <div>
+          <p className="text-[10px] font-semibold tracking-[0.14em] text-[#c6f432]">
+            YOUR PRACTICE
+          </p>
+          <h2 className="mt-1 text-sm font-semibold text-white">
+            Recent problems
+          </h2>
+        </div>
+
         <button
+          type="button"
           onClick={() => navigate("/problems")}
-          className="text-[11.5px] text-[#A89E95] hover:text-[#D97757] transition-colors"
+          className="text-[11px] text-zinc-500 transition hover:text-[#c6f432]"
         >
-          View all →
+          View library ↗
         </button>
       </div>
 
-      <div className="flex flex-col">
-        {rows.map((p, i) => {
-          const dc = diffColor[p.difficulty] || diffColor.Medium;
-          const due = daysUntil(p.nextRevisionDate);
-          return (
-            <div
-              key={p._id}
-              className={`flex items-center gap-3 py-2.5 cursor-pointer hover:bg-[#F8F4EF] rounded-[10px] px-2 -mx-2 transition-colors ${
-                i < rows.length - 1 ? "border-b border-[#F2EDE5]" : ""
-              }`}
+      {rows.length === 0 ? (
+        <div className="flex items-center gap-3 py-7">
+          <BookOpen size={19} className="shrink-0 text-zinc-600" />
+          <div>
+            <p className="text-xs font-medium text-zinc-300">
+              Your journey starts here
+            </p>
+            <p className="mt-1 text-[11px] text-zinc-600">
+              Add problems you've solved to track your progress.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate("/problems")}
+            className="ml-auto shrink-0 text-[11px] text-[#c6f432]"
+          >
+            Add problem →
+          </button>
+        </div>
+      ) : (
+        <div>
+          {rows.map((problem, index) => (
+            <button
+              key={problem._id || problem.id || `${problem.title}-${index}`}
+              type="button"
               onClick={() => navigate("/problems")}
+              className="group flex w-full min-w-0 items-center gap-3 border-b border-white/[0.055] py-3 text-left transition hover:bg-white/[0.025]"
             >
-              <span
-                className="text-[10px] font-bold px-2 py-0.5 rounded-[6px] flex-shrink-0"
-                style={{ background: dc.bg, color: dc.text }}
-              >
-                {p.difficulty}
+              <span className="w-5 shrink-0 text-[10px] tabular-nums text-zinc-700">
+                {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="text-[13px] text-[#1A1714] flex-1 truncate font-medium">
-                {p.title}
-              </span>
-              {due && (
-                <span
-                  className="text-[10.5px] flex-shrink-0 font-medium px-2 py-0.5 rounded-[6px]"
-                  style={{
-                    background: due === "Due" ? "#FDF1EB" : "#F2EDE5",
-                    color: due === "Due" ? "#D97757" : "#A89E95",
-                  }}
-                >
-                  {due === "Due" ? "Due now" : `In ${due}`}
+
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-xs font-medium text-zinc-300 transition group-hover:text-white">
+                  {problem.title || "Untitled problem"}
                 </span>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </div>
+                <span className="mt-1 block truncate text-[10px] text-zinc-600">
+                  {problem.topic || "Uncategorized"}
+                </span>
+              </span>
+
+              <span
+                className={`shrink-0 text-[10px] font-medium ${
+                  difficultyColors[problem.difficulty] || "text-zinc-500"
+                }`}
+              >
+                {problem.difficulty || "Unknown"}
+              </span>
+
+              <ArrowUpRight
+                size={13}
+                className="shrink-0 text-zinc-700 transition group-hover:text-[#c6f432]"
+              />
+            </button>
+          ))}
+        </div>
+      )}
+    </section>
   );
 };
 

@@ -1,38 +1,46 @@
-import { useEffect, useState } from "react";
+
+import { CalendarDays } from "lucide-react";
 
 const DashboardHero = ({ stats }) => {
-  const hour = new Date().getHours();
+  const now = new Date();
+  const hour = now.getHours();
+
   const greeting =
-    hour < 12 ? "Good Morning" : hour < 17 ? "Good Afternoon" : "Good Evening";
+    hour < 12
+      ? "Good morning."
+      : hour < 17
+        ? "Good afternoon."
+        : "Good evening.";
 
-  const emoji = hour < 12 ? "☀️" : hour < 17 ? "🌤️" : "🌙";
-
-  // Motivational sub-line based on due count
   const dueToday = stats?.dueToday ?? 0;
-  const subLine =
-    dueToday === 0
-      ? "All caught up! Great job staying consistent."
-      : `You have ${dueToday} revision${dueToday > 1 ? "s" : ""} due let's knock them out.`;
+
+  const dateLabel = now.toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
 
   return (
-    <section className="relative bg-white border border-[#E4DDD5] rounded-[24px] p-8 mb-6 overflow-hidden">
-      {/* Subtle glow */}
-      <div
-        className="absolute top-[-40px] right-[-40px] w-[220px] h-[220px] rounded-full pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle,rgba(217,119,87,0.1) 0%,transparent 70%)",
-        }}
-      />
-
-      <div className="relative">
-        <p className="text-[12px] font-medium text-[#A89E95] tracking-[0.05em] uppercase mb-2">
-          Welcome back
+    <section className="mb-7 flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-end">
+      <div>
+        <p className="mb-3 text-[10px] font-semibold tracking-[0.16em] text-[#c6f432]">
+          YOUR DAILY BRIEFING
         </p>
-        <h1 className="font-serif italic text-[2.4rem] leading-[1.1] text-[#1A1714] mb-2">
-          {greeting} {emoji}
+
+        <h1 className="text-2xl font-semibold tracking-[-0.045em] text-white sm:text-3xl">
+          {greeting}
         </h1>
-        <p className="text-[14px] text-[#7A736A] font-light">{subLine}</p>
+
+        <p className="mt-2 text-xs leading-6 text-zinc-500 sm:text-sm">
+          {dueToday === 0
+            ? "Your revision queue is clear. Keep strengthening what you've learned."
+            : `${dueToday} ${dueToday === 1 ? "revision" : "revisions"} waiting. Make today count, one problem at a time.`}
+        </p>
+      </div>
+
+      <div className="flex shrink-0 items-center gap-2 text-[11px] text-zinc-500">
+        <CalendarDays size={14} className="text-[#c6f432]" />
+        {dateLabel}
       </div>
     </section>
   );

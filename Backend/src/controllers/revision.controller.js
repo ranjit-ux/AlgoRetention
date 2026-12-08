@@ -1,115 +1,50 @@
 import Problem from "../models/Problem.js";
-import RevisionRecord from "../models/RevisionRecord.js";
-import { calculateSM2 } from "../utils/sm2.js";
 import { updateUserStreak } from "../utils/updateUserStreak.js";
 
-export const reviseProblem = async (req,res) => {
+import {recordRevision,RevisionServiceError} from "../services/revision.service.js";
+
+export const reviseProblem = async (req, res) => {
     try {
-        const { quality } = req.body;
-
-        if(quality===undefined || ![0,3,4,5].includes(quality)){
-            return res.status(400).json({
-                success:false,
-                message:"Quality must be 0, 3, 4 or 5"
-            });
-        }
-
-        const problem = await Problem.findOne({
-                _id: req.params.problemId,
-                user: req.user._id,
-            });
-
-        if (!problem) {
-            return res.status(404).json({
-                success: false,
-                message:"Problem not found",
-            });
-        }
-
-        const intervalBefore = problem.interval;
-
-        const efBefore = problem.easinessFactor;
-
-        const repetitionBefore = problem.repetition;
-
-        const sm2Result = calculateSM2(
-                quality,
-                problem.repetition,
-                problem.interval,
-                problem.easinessFactor
-            );
-
-        await RevisionRecord.create({
-            user: req.user._id,
-
-            problem: problem._id,
-
-            quality,
-
-            intervalBefore,
-
-            intervalAfter:sm2Result.interval,
-
-            efBefore,
-
-            efAfter:sm2Result.easinessFactor,
-
-            repetitionBefore,
-
-            repetitionAfter:sm2Result.repetition,
+        const result = await recordRevision({
+            userId: req.user._id,
+            problemId: req.params.problemId,
+            quality: req.body.quality,
+            idempotencyKey: req.get("Idempotency-Key"),
         });
 
-        problem.repetition = sm2Result.repetition;
-
-        problem.interval = sm2Result.interval;
-
-        problem.easinessFactor = sm2Result.easinessFactor;
-
-        problem.nextRevisionDate = sm2Result.nextRevisionDate;
-
-        problem.lastRevisionDate = new Date();
-
-        problem.revisionCount += 1;
-
-        if (quality === 0) {
-            problem.failedRevisions+=1;
-            problem.status="Forgotten";
-        } else {
-            problem.successfulRevisions += 1;
-            problem.status =
-                "Solved";
+        // The review is committed. Streak maintenance is secondary.
+        try {
+            await updateUserStreak(req.user._id);
+        } catch (streakError) {
+            console.error(
+                "Review saved, but streak update failed:",
+                {
+                    userId: String(req.user._id),
+                    problemId: req.params.problemId,
+                    error: streakError.message,
+                }
+            );
         }
-
-        const totalRevisions=problem.successfulRevisions + problem.failedRevisions;
-
-        if(totalRevisions>0){
-            problem.retentionScore = Math.round((problem.successfulRevisions / totalRevisions) * 100);
-        }
-
-        await problem.save();
-
-        await updateUserStreak(req.user._id);
 
         return res.status(200).json({
             success: true,
-            message:"Revision completed successfully",
-
-            revision: {
-                quality,
-                repetition:sm2Result.repetition,
-                interval: sm2Result.interval,
-                easinessFactor: sm2Result.easinessFactor,
-                nextRevisionDate: sm2Result.nextRevisionDate,
-            },
-
-            problem,
+            message: "Revision completed successfully",
+            revision: result.revision,
+            problem: result.problem,
         });
-
     } catch (error) {
+        if (error instanceof RevisionServiceError) {
+            return res.status(error.statusCode).json({
+                success: false,
+                message: error.message,
+            });
+        }
+
+        console.error("Revision request failed:", error);
+
         return res.status(500).json({
             success: false,
-            message:
-                error.message,
+            message: "Unable to record revision",
         });
     }
 };
@@ -146,7 +81,6 @@ export const getTodayRevisions = async(req,res) => {
             spaceComplexity
             nextRevisionDate
             lastRevisionDate
-            retentionScore
             revisionCount
             status
             `

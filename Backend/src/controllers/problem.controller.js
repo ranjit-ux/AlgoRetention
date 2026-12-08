@@ -1,6 +1,25 @@
 import Problem from "../models/Problem.js";
 import CompanyQuestionMapping from "../models/CompanyQuestionMapping.js";
 import { calculateNextRevisionDate } from "../utils/calculateNextRevisionDate.js";
+import QuestionCatalog from "../models/QuestionCatalog.js";
+
+const resolveQuestionTopics = (topicTags = []) => {
+    const uniqueTopics = new Map();
+
+    for (const tag of topicTags) {
+        const name = String(tag?.name ?? "").trim();
+
+        if (!name) continue;
+
+        const key = name.toLowerCase();
+
+        if (!uniqueTopics.has(key)) {
+            uniqueTopics.set(key, name);
+        }
+    }
+
+    return [...uniqueTopics.values()];
+};
 
 export const createProblem = async (req, res) => {
     try {
@@ -15,6 +34,22 @@ export const createProblem = async (req, res) => {
             timeComplexity,
             spaceComplexity,
         } = req.body;
+
+        const catalogQuestion = await QuestionCatalog.findOne({
+            problemNumber: Number(problemNumber),
+        })
+            .select("topicTags")
+            .lean();
+
+        const officialTopics = resolveQuestionTopics(
+            catalogQuestion?.topicTags ?? []
+        );
+
+        const problemTopics = officialTopics.length
+            ? officialTopics
+            : (topic ? [String(topic).trim()] : []);
+
+        const primaryTopic = problemTopics[0] || topic;
 
 
         const existingProblem = await Problem.findOne({
@@ -36,6 +71,11 @@ export const createProblem = async (req, res) => {
                 calculateNextRevisionDate(
                     difficulty
                 );
+
+            if (problemTopics.length) {
+                existingProblem.topics = problemTopics;
+                existingProblem.topic = primaryTopic;
+            }
 
             existingProblem.nextRevisionDate =
                 nextRevisionDate;
@@ -78,7 +118,8 @@ export const createProblem = async (req, res) => {
 
             difficulty,
 
-            topic,
+            topic: primaryTopic,
+            topics: problemTopics,
             customTopic,
 
             notes,
@@ -132,7 +173,7 @@ export const getProblems = async (req, res) => {
             company,
             status,
         } = req.query;
-        
+
         const query = {
             user: req.user._id,
         };
@@ -146,14 +187,17 @@ export const getProblems = async (req, res) => {
         }
 
         //difficulty filter
-        if(difficulty){
-            query.difficulty = difficulty;
+        if (topic) {
+            query.$or = [
+                { topics: topic },
+                { topic },
+            ];
         }
 
         //topic filter
-        if(topic){
-            query.topic = topic;
-        }
+        // if(topic){
+        //     query.topic = topic;
+        // }
 
         if(status){
             query.status=status;
@@ -170,7 +214,7 @@ export const getProblems = async (req, res) => {
         .sort({createdAt: -1})
         .skip((page-1)*limit)
         .limit(Number(limit));
-        
+
 
         return res.status(200).json({
             success: true,
@@ -283,37 +327,90 @@ export const deleteProblem = async (req,res) => {
     }
 };
 
-export const getProblemFilters = async(req,res) => {
-    try{
-        const topics = await Problem.distinct(
-            "topic",
-            {
-                user:req.user._id,
-            }
-        );
+export const getProblemFilters = async (req, res) => {
+    try {
+        const [topicResults, companies] = await Promise.all([
+            Problem.aggregate([
+                {
+                    $match: {
+                        user: req.user._id,
+                    },
+                },
+                {
+                    $project: {
+                        allTopics: {
+                            $setUnion: [
+                                { $ifNull: ["$topics", []] },
+                                [
+                                    {
+                                        $ifNull: ["$topic", ""],
+                                    },
+                                ],
+                            ],
+                        },
+                    },
+                },
+                {
+                    $unwind: "$allTopics",
+                },
+                {
+                    $match: {
+                        allTopics: {
+                            $nin: ["", null],
+                        },
+                    },
+                },
+                {
+                    $group: {
+                        _id: {
+                            $toLower: "$allTopics",
+                        },
+                        topic: {
+                            $first: "$allTopics",
+                        },
+                    },
+                },
+                {
+                    $sort: {
+                        topic: 1,
+                    },
+                },
+            ]),
 
-        const companies = await Problem.aggregate([
-            {
-                $match: {user: req.user._id,},
-            },
-            {
-                $unwind: "$companies",
-            },
-            {
-                $group:{_id:"$companies.company"},
-            },
-            {
-                $sort: {_id: 1,},
-            },
+            Problem.aggregate([
+                {
+                    $match: {
+                        user: req.user._id,
+                    },
+                },
+                {
+                    $unwind: "$companies",
+                },
+                {
+                    $group: {
+                        _id: "$companies.company",
+                    },
+                },
+                {
+                    $sort: {
+                        _id: 1,
+                    },
+                },
+            ]),
         ]);
+
+        const topics = topicResults.map((item) => item.topic);
 
         return res.status(200).json({
             success: true,
-            topic,
-            companies: companies.map((c) => c._id),
+            topics,
+            topic: topics,
+            companies: companies
+                .map((item) => item._id)
+                .filter(Boolean),
         });
 
-    }catch(error){
+    } catch (error) {
         return res.status(500).json({
             success: false,
             message: error.message,
@@ -324,7 +421,7 @@ export const getProblemFilters = async(req,res) => {
 export const getDueRevisions = async(req,res) => {
     try{
         const today = new Date();
-        
+
         today.setHours(23,59,59,999);
 
         const problems = await Problem.find({

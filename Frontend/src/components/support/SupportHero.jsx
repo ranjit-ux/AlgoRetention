@@ -1,78 +1,25 @@
+
 import { Headphones } from "lucide-react";
 
 const SupportHero = () => {
   return (
-    <section
-      className="
-      bg-white
-      rounded-[32px]
-      p-8
-      relative
-      overflow-hidden
-      "
-    >
-      <div
-        className="
-        absolute
-        right-0
-        top-0
-        h-full
-        w-64
-        bg-gradient-to-l
-        from-[#F4D9CF]
-        to-transparent
-        opacity-50
-        "
-      />
+    <section className="relative overflow-hidden border-b border-white/10 py-12 sm:py-16">
+      <div className="pointer-events-none absolute right-0 top-0 h-64 w-64 rounded-full bg-[#c6f432]/[0.06] blur-3xl" />
 
-      <div className="relative z-10">
-        <div
-          className="
-          inline-flex
-          items-center
-          gap-2
-          px-4
-          py-2
-          rounded-full
-          border
-          border-[#F0B69F]
-          text-[#D97757]
-          text-xs
-          font-medium
-          "
-        >
-          <Headphones size={13} />
-          SUPPORT CENTER
+      <div className="relative">
+        <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#c6f432]">
+          <Headphones size={15} />
+          Support center
         </div>
 
-        <h1
-          className="
-          mt-4
-          text-5xl
-          font-bold
-          leading-tight
-          text-[#2C2C2C]
-          "
-        >
-          We're here to{" "}
-          <span className="italic text-[#D97757]">
-            help you
-          </span>
-          <br />
-          retain more.
+        <h1 className="mt-6 max-w-3xl text-4xl font-semibold leading-[1.12] tracking-tight text-white sm:text-6xl">
+          We're here to help you{" "}
+          <span className="text-[#c6f432]">move forward.</span>
         </h1>
 
-        <p
-          className="
-          mt-4
-          text
-          text-gray-600
-          max-w-3xl
-          "
-        >
-          Found a bug, have a suggestion, or want
-          to improve AlgoRetention? We'd love to
-          hear from you.
+        <p className="mt-5 max-w-2xl text-sm leading-7 text-white/50 sm:text-base">
+          Found a bug, have a suggestion, or need help using Laddr?
+          Get in touch. Your feedback helps us make the product better.
         </p>
       </div>
     </section>

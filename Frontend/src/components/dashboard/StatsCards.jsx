@@ -1,83 +1,78 @@
-import { Brain, Flame, CheckCircle, Clock } from "lucide-react";
 
-const cards = [
+import { ArrowUpRight, CheckCircle2, Flame, RefreshCw } from "lucide-react";
+
+const metrics = [
   {
-    title: "Problems Solved",
+    title: "Problems mastered",
     key: "totalProblems",
-    icon: CheckCircle,
-    iconBg: "#E4F5EF",
-    iconColor: "#1A9970",
-    format: (v) => v,
-    sub: (v) => (v > 0 ? `+${Math.min(v, 2)} this week` : "Start logging!"),
-    subColor: "#1A9970",
+    icon: CheckCircle2,
+    note: "Total problems logged",
   },
   {
-    title: "Retention Score",
-    key: "retentionScore",
-    icon: Brain,
-    iconBg: "#EEF2FF",
-    iconColor: "#4F6BB2",
-    format: (v) => `${v}%`,
-    sub: (v) => (v >= 80 ? "Strong memory" : v >= 50 ? "Keep reviewing" : "Needs attention"),
-    subColor: (v) => (v >= 80 ? "#1A9970" : v >= 50 ? "#D97757" : "#DC2626"),
-  },
-  {
-    title: "Current Streak",
+    title: "Learning streak",
     key: "currentStreak",
     icon: Flame,
-    iconBg: "#FDF1EB",
-    iconColor: "#D97757",
-    format: (v) => v,
-    sub: (v) => (v >= 3 ? "Keep it up! 🔥" : "Build the habit"),
-    subColor: "#D97757",
+    note: "Consecutive active days",
   },
   {
-    title: "Due Today",
+    title: "Due for revision",
     key: "dueToday",
-    icon: Clock,
-    iconBg: (v) => (v === 0 ? "#E4F5EF" : "#FDF1EB"),
-    iconColor: (v) => (v === 0 ? "#1A9970" : "#D97757"),
-    format: (v) => v,
-    sub: (v) => (v === 0 ? "All caught up ✓" : `${v} pending`),
-    subColor: (v) => (v === 0 ? "#1A9970" : "#D97757"),
+    icon: RefreshCw,
+    note: "Scheduled for today",
   },
 ];
 
-const StatsCards = ({ stats }) => (
-  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
-    {cards.map((card) => {
-      const Icon = card.icon;
-      const raw = stats?.[card.key] ?? 0;
-      const val = card.format(raw);
-      const sub = typeof card.sub === "function" ? card.sub(raw) : card.sub;
-      const subColor = typeof card.subColor === "function" ? card.subColor(raw) : card.subColor;
-      const iconBg = typeof card.iconBg === "function" ? card.iconBg(raw) : card.iconBg;
-      const iconColor = typeof card.iconColor === "function" ? card.iconColor(raw) : card.iconColor;
+const StatsCards = ({ stats }) => {
+  return (
+    <section
+      aria-label="Preparation statistics"
+      className="mb-12 grid grid-cols-1 border-y border-white/[0.09] sm:grid-cols-3"
+    >
+      {metrics.map((metric, index) => {
+        const Icon = metric.icon;
+        const value = stats?.[metric.key] ?? 0;
 
-      return (
-        <div
-          key={card.title}
-          className="bg-white border border-[#E4DDD5] rounded-[20px] p-5 hover:shadow-[0_4px_20px_rgba(0,0,0,0.05)] transition-shadow"
-        >
-          <div className="flex items-center justify-between mb-4">
-            <span className="text-[12px] font-medium text-[#7A736A]">{card.title}</span>
-            <div
-              className="w-8 h-8 rounded-[9px] flex items-center justify-center"
-              style={{ background: iconBg }}
-            >
-              <Icon size={15} color={iconColor} />
+        return (
+          <div
+            key={metric.key}
+            className={[
+              "group relative flex min-h-[142px] flex-col justify-between py-6 sm:px-6 lg:py-7",
+              index === 0 ? "sm:pl-0" : "",
+              index > 0 ? "border-t border-white/[0.09] sm:border-l sm:border-t-0" : "",
+            ].join(" ")}
+          >
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-[11px] font-medium tracking-[0.04em] text-zinc-500">
+                {metric.title}
+              </span>
+
+              <Icon
+                size={16}
+                strokeWidth={1.7}
+                className="text-[#c6f432]/80 transition-transform duration-300 group-hover:-translate-y-0.5"
+              />
+            </div>
+
+            <div className="flex items-end justify-between gap-3">
+              <div>
+                <div className="text-[2.7rem] font-medium leading-none tracking-[-0.075em] tabular-nums text-white sm:text-[3.1rem]">
+                  {value.toLocaleString("en-IN")}
+                </div>
+                <p className="mt-2 text-[10px] tracking-wide text-zinc-600">
+                  {metric.note}
+                </p>
+              </div>
+
+              <ArrowUpRight
+                size={15}
+                className="mb-1 text-zinc-700 transition-colors group-hover:text-[#c6f432]"
+              />
             </div>
           </div>
-          <div className="font-serif italic text-[2.2rem] leading-none text-[#1A1714] mb-1.5">
-            {val}
-          </div>
-          <div className="text-[11.5px] font-medium" style={{ color: subColor }}>
-            {sub}
-          </div>
-        </div>
-      );
-    })}
-  </div>
-);
+        );
+      })}
+    </section>
+  );
+};
 
 export default StatsCards;

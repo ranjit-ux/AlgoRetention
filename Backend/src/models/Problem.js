@@ -37,6 +37,19 @@ const problemSchema = new mongoose.Schema(
             required: true,
         },
 
+        topics: {
+            type: [String],
+            default: [],
+            set: (values) => [
+                ...new Map(
+                    (Array.isArray(values) ? values : [])
+                        .map((value) => String(value ?? "").trim())
+                        .filter(Boolean)
+                        .map((value) => [value.toLowerCase(), value])
+                ).values(),
+            ],
+        },
+
         customTopic: {
             type: String,
             default: "",
@@ -112,11 +125,6 @@ const problemSchema = new mongoose.Schema(
         },
 
         // Retention
-
-        retentionScore: {
-            type: Number,
-            default: 100,
-        },
         successfulRevisions: {
             type: Number,
             default:0,
@@ -153,12 +161,15 @@ const problemSchema = new mongoose.Schema(
     }
 );
 
-// Prevent duplicate problem per user
 
-problemSchema.index({
-    user: 1,
-    problemNumber: 1,
-});
+// Prevent duplicate problem per user
+problemSchema.index(
+    { user: 1, problemNumber: 1 },
+    {
+        unique: true,
+        name: "unique_user_problem",
+    }
+);
 
 // Fast revision queue lookup
 

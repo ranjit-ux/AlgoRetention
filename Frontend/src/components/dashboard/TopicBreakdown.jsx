@@ -1,11 +1,3 @@
-const COLORS = [
-  "#D97757",
-  "#1A9970",
-  "#4F6BB2",
-  "#C4623F",
-  "#8FA3B8",
-  "#A89E95",
-];
 
 const TopicBreakdown = ({ problems = [] }) => {
   const topicMap = {};
@@ -14,6 +6,7 @@ const TopicBreakdown = ({ problems = [] }) => {
     if (!problem.topic) return;
 
     const topic = problem.topic.trim();
+    if (!topic) return;
 
     topicMap[topic] = (topicMap[topic] || 0) + 1;
   });
@@ -24,61 +17,74 @@ const TopicBreakdown = ({ problems = [] }) => {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 6);
 
-  return (
-    <div className="bg-white border border-[#E4DDD5] rounded-[20px] p-5">
-      <div className="text-[13px] font-semibold text-[#1A1714] mb-0.5">
-        Topics Solved
-      </div>
+  const maxCount = topics[0]?.[1] || 1;
 
-      <div className="text-[11px] text-[#A89E95] mb-4">
-        {totalProblems} problems logged
+  return (
+    <section className="mb-8 min-w-0">
+      <div className="mb-4 border-b border-white/[0.08] pb-3">
+        <p className="text-[10px] font-semibold tracking-[0.14em] text-[#c6f432]">
+          KNOWLEDGE DISTRIBUTION
+        </p>
+        <div className="mt-1 flex items-baseline justify-between gap-3">
+          <h2 className="text-sm font-semibold text-white">
+            Topics practiced
+          </h2>
+          <span className="text-[10px] text-zinc-600">
+            {totalProblems} problems logged
+          </span>
+        </div>
       </div>
 
       {topics.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-8">
-          <p className="text-[13px] font-medium text-[#1A1714]">
-            No topics yet
-          </p>
-
-          <p className="text-[11px] text-[#A89E95] mt-1">
-            Solve and log problems to see topic distribution
-          </p>
-        </div>
+        <p className="py-6 text-xs text-zinc-600">
+          Topic distribution will appear as you log problems with topics.
+        </p>
       ) : (
-        <div className="flex flex-col gap-3">
+        <div>
           {topics.map(([topic, count], index) => {
-            const percentage = Math.round(
-              (count / totalProblems) * 100
-            );
+            const percentage =
+              totalProblems > 0
+                ? Math.round((count / totalProblems) * 100)
+                : 0;
 
             return (
-              <div key={topic}>
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-[12px] font-medium text-[#1A1714] truncate">
-                    {topic}
-                  </span>
+              <div
+                key={topic}
+                className="grid grid-cols-[minmax(0,1fr)_44px] items-center gap-4 border-b border-white/[0.055] py-3"
+              >
+                <div className="min-w-0">
+                  <div className="mb-2 flex items-center justify-between gap-3">
+                    <span className="truncate text-xs text-zinc-300">
+                      <span className="mr-2 text-[10px] text-zinc-700">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      {topic}
+                    </span>
+                    <span className="shrink-0 text-[10px] tabular-nums text-zinc-600">
+                      {count}
+                    </span>
+                  </div>
 
-                  <span className="text-[11px] text-[#A89E95] flex-shrink-0 ml-2">
-                    {count} · {percentage}%
-                  </span>
+                  <div className="h-[3px] w-full overflow-hidden bg-white/[0.07]">
+                    <div
+                      className="h-full bg-[#c6f432] transition-all duration-700"
+                      style={{
+                        width: `${(count / maxCount) * 100}%`,
+                        opacity: 1 - index * 0.1,
+                      }}
+                    />
+                  </div>
                 </div>
 
-                <div className="w-full h-[6px] bg-[#F2EDE5] rounded-full overflow-hidden">
-                  <div
-                    className="h-full rounded-full transition-all duration-700"
-                    style={{
-                      width: `${percentage}%`,
-                      background:
-                        COLORS[index % COLORS.length],
-                    }}
-                  />
-                </div>
+                <span className="text-right text-[11px] tabular-nums text-zinc-500">
+                  {percentage}%
+                </span>
               </div>
             );
           })}
         </div>
       )}
-    </div>
+    </section>
   );
 };
 

@@ -15,6 +15,14 @@ API.interceptors.request.use((config) => {
     return config;
 });
 
+export const getCatalogQuestion = async (problemNumber) => {
+    const response = await API.get(
+        `/catalog/questions/${problemNumber}`
+    );
+
+    return response.data;
+};
+
 export const createProblem = async (problemData) => {
     const response = await API.post(
         "/problems",
@@ -47,3 +55,7 @@ export const getDueRevisions = async() => {
 
     return response.data;
 }
+export const getProblemById = async (id) => {
+    const response = await API.get(`/problems/${id}`);
+    return response.data;
+};
