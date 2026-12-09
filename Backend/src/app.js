@@ -14,14 +14,22 @@ import analyticsRoutes from "./routes/analytics.routes.js";
 
 const app = express();
 
-console.log("CLIENT_URL=",process.env.CLIENT_URL)
-
+const allowedOrigins = [
+  process.env.CLIENT_URL,
+  ...(process.env.CLIENT_URLS || "").split(","),
+].filter(Boolean);
 
 app.use(
-    cors({
-        origin: process.env.CLIENT_URL,
-        credentials: true
-    })
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Not allowed by CORS"));
+    },
+    credentials: true,
+  })
 );
 
 app.use(express.json());
@@ -29,7 +37,7 @@ app.use(express.json());
 app.get("/", (req,res) => {
     res.status(200).json({
         success:true,
-        message: "AlgoRetention API Working"
+        message: "Laddr API Working"
     });
 });
 
