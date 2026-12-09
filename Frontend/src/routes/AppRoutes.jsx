@@ -1,3 +1,6 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { initGA4, trackPageView } from "@/lib/ga4";
 
 import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
@@ -45,6 +48,18 @@ const ProtectedLayout = ({ children }) => (
 );
 
 const AppRoutes = () => {
+
+  const location = useLocation();
+
+  useEffect(() => {
+    initGA4();
+  }, []);
+
+  useEffect(() => {
+    trackPageView(location.pathname);
+  }, [location.pathname]);
+
+  
   return (
     <Suspense fallback={<PageLoader />}>
       <Routes>
