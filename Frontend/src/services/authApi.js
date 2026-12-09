@@ -6,7 +6,7 @@ const API = axios.create({
 
 export const googleLogin = async (token) => {
     const response = await API.post(
-        "/auth/google",{token}    
+        "/auth/google",{token}
     );
 
     return response.data;

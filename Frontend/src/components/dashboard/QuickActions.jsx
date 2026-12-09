@@ -1,23 +1,24 @@
+
 import { useNavigate } from "react-router-dom";
-import { Plus, RefreshCw, BarChart2 } from "lucide-react";
+import { ArrowUpRight, Plus, RefreshCw, ChartNoAxesCombined } from "lucide-react";
 
 const actions = [
   {
     icon: Plus,
     label: "Log a problem",
-    desc: "Add a newly solved problem",
+    description: "Add a solved question",
     path: "/problems",
   },
   {
     icon: RefreshCw,
     label: "Start revision",
-    desc: "Review today's due problems",
+    description: "Strengthen retention",
     path: "/revisions",
   },
   {
-    icon: BarChart2,
-    label: "View analytics",
-    desc: "Topic & difficulty breakdown",
+    icon: ChartNoAxesCombined,
+    label: "View intelligence",
+    description: "Explore your learning data",
     path: "/analytics",
   },
 ];
@@ -26,27 +27,47 @@ const QuickActions = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="bg-white border border-[#E4DDD5] rounded-[20px] p-5 mb-4">
-      <div className="text-[13px] font-semibold text-[#1A1714] mb-4">Quick actions</div>
-      <div className="flex flex-col gap-2">
-        {actions.map(({ icon: Icon, label, desc, path }) => (
+    <section className="mb-8">
+      <div className="mb-3 border-b border-white/[0.08] pb-3">
+        <p className="text-[10px] font-semibold tracking-[0.14em] text-[#c6f432]">
+          SHORTCUTS
+        </p>
+        <h2 className="mt-1 text-sm font-semibold text-white">
+          Move faster
+        </h2>
+      </div>
+
+      <div>
+        {actions.map(({ icon: Icon, label, description, path }) => (
           <button
             key={label}
+            type="button"
             onClick={() => navigate(path)}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-[12px] border border-[#E4DDD5] hover:border-[#F3C4AE] hover:bg-[#FDF1EB] transition-all group text-left"
+            className="group flex w-full items-center gap-3 border-b border-white/[0.055] py-3 text-left transition hover:bg-white/[0.025]"
           >
-            <div className="w-8 h-8 rounded-[9px] bg-[#FDF1EB] border border-[#F3C4AE] flex items-center justify-center flex-shrink-0 group-hover:bg-[#F3C4AE] transition-colors">
-              <Icon size={14} color="#D97757" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="text-[12.5px] font-semibold text-[#1A1714]">{label}</div>
-              <div className="text-[11px] text-[#A89E95]">{desc}</div>
-            </div>
-            <span className="text-[12px] text-[#C5BFB8] group-hover:text-[#D97757] transition-colors">→</span>
+            <Icon
+              size={15}
+              strokeWidth={1.7}
+              className="shrink-0 text-zinc-500 transition group-hover:text-[#c6f432]"
+            />
+
+            <span className="min-w-0 flex-1">
+              <span className="block text-xs font-medium text-zinc-300 transition group-hover:text-white">
+                {label}
+              </span>
+              <span className="mt-1 block text-[10px] text-zinc-600">
+                {description}
+              </span>
+            </span>
+
+            <ArrowUpRight
+              size={13}
+              className="shrink-0 text-zinc-700 transition group-hover:text-[#c6f432]"
+            />
           </button>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

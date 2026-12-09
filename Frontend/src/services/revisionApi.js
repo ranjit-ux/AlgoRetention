@@ -7,15 +7,27 @@ const API = axios.create({
 API.interceptors.request.use((config) => {
     const token = localStorage.getItem("token");
 
-    if(token){
+    if (token) {
         config.headers.Authorization = `Bearer ${token}`;
     }
 
     return config;
 });
 
-export const revisionProblem = async(problemId,quality) => {
-    const response = await API.post(`/revisions/${problemId}/review`,{quality});
+export const revisionProblem = async (
+    problemId,
+    quality,
+    idempotencyKey
+) => {
+    const response = await API.post(
+        `/revisions/${problemId}/review`,
+        { quality },
+        {
+            headers: {
+                "Idempotency-Key": idempotencyKey,
+            },
+        }
+    );
 
     return response;
-}
+};

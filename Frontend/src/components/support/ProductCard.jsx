@@ -1,69 +1,31 @@
+
+import { BrainCircuit } from "lucide-react";
+
 const ProductCard = () => {
   return (
-    <section
-      className="
-      bg-white
-      rounded-[32px]
-      p-10
-      text-center
-      "
-    >
-      <div
-        className="
-        w-10
-        h-10
-        mx-auto
-        flex
-        items-center
-        justify-center
-        rounded-2xl
-        border
-        border-[#F0B69F]
-        text-3xl
-        "
-      >
-        🧠
+    <section className="flex flex-col justify-between gap-8 border-b border-white/10 py-10 sm:flex-row sm:items-center">
+      <div className="flex items-start gap-5">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#c6f432]/10 text-[#c6f432]">
+          <BrainCircuit size={25} />
+        </div>
+
+        <div>
+          <p className="text-2xl font-semibold tracking-tight text-white">
+            Laddr<span className="text-[#c6f432]">.</span>
+          </p>
+
+          <p className="mt-2 max-w-xl text-sm leading-6 text-white/50">
+            Built to help programmers remember what they solve,
+            strengthen retention through spaced repetition, and
+            prepare with greater confidence.
+          </p>
+        </div>
       </div>
 
-      <h2
-        className="
-        text-3xl
-        font-bold
-        mt-3
-        "
-      >
-        <span className="text-[#D97757]">Algo</span>Retention
-      </h2>
-
-      <p
-        className="
-        mt-3
-        text-l
-        text-gray-600
-        max-w-3xl
-        mx-auto
-        "
-      >
-        Built to help programmers remember what
-        they solve instead of forgetting it after
-        a week.
-        <br />
-        Spaced repetition, built for DSA.
-      </p>
-
-      <div
-        className="
-        inline-block
-        mt-3
-        px-4
-        py-1
-        rounded-full
-        border
-        border-[#E8DDD2]
-        text-gray-500
-        "
-      >
-        v1.0 · Open Source
+      <div className="shrink-0">
+        <span className="text-xs font-medium uppercase tracking-[0.16em] text-white/35">
+          Think. Retain. Perform.
+        </span>
       </div>
     </section>
   );

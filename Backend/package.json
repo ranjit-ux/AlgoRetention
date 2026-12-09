@@ -6,8 +6,11 @@
   "scripts": {
     "dev": "nodemon server.js",
     "start": "node server.js",
-    "import-mappings":"node scripts/importCompanyMappings.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "import-mappings": "node scripts/importCompanyMappings.js",
+    "test": "node --test --test-concurrency=1",
+    "sync-catalog": "node scripts/syncQuestionCatalog.js",
+    "migrate-topics": "node scripts/migrateProblemTopics.js",
+    "verify-topics": "node scripts/verifyProblemTopics.js"
   },
   "keywords": [],
   "author": "",
@@ -23,6 +26,8 @@
     "mongoose": "^9.6.3"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "mongodb-memory-server": "^11.3.0",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.3.1"
   }
 }

@@ -65,7 +65,6 @@ export const getDashboardData = async (
                     nextRevisionDate
                     lastRevisionDate
                     status
-                    retentionScore
                 `
                 );
 
@@ -88,7 +87,6 @@ export const getDashboardData = async (
                     difficulty
                     topic
                     companies
-                    retentionScore
                     nextRevisionDate
                     status
                 `
@@ -169,9 +167,6 @@ export const getDashboardData = async (
                 },
             ]);
 
-        const retentionScore =
-            retentionAggregation[0]
-                ?.averageRetention || 0;
 
         // =================================
         // Heatmap Data
@@ -214,53 +209,7 @@ export const getDashboardData = async (
         // Memory Health Distribution
         // =================================
 
-        const memoryHealth =
-            await Problem.aggregate([
-                {
-                    $match: {
-                        user: userId,
-                    },
-                },
 
-                {
-                    $group: {
-                        _id: {
-                            $switch: {
-                                branches: [
-                                    {
-                                        case: {
-                                            $gte: [
-                                                "$retentionScore",
-                                                80,
-                                            ],
-                                        },
-
-                                        then: "Strong",
-                                    },
-
-                                    {
-                                        case: {
-                                            $gte: [
-                                                "$retentionScore",
-                                                50,
-                                            ],
-                                        },
-
-                                        then: "Moderate",
-                                    },
-                                ],
-
-                                default:
-                                    "Weak",
-                            },
-                        },
-
-                        count: {
-                            $sum: 1,
-                        },
-                    },
-                },
-            ]);
 
         // =================================
         // Final Response
@@ -282,10 +231,6 @@ export const getDashboardData = async (
                     req.user
                         .bestStreak,
 
-                retentionScore:
-                    Math.round(
-                        retentionScore
-                    ),
             },
 
             companyStats,
@@ -296,7 +241,6 @@ export const getDashboardData = async (
 
             heatmap,
 
-            memoryHealth,
         });
 
     } catch (error) {

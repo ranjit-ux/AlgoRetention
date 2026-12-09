@@ -63,6 +63,17 @@ const revisionRecordSchema = new mongoose.Schema(
             type: Date,
             default: Date.now,
         },
+        idempotencyKey: {
+            type: String,
+            trim: true,
+            maxlength: 128,
+        },
+        nextRevisionDateAfter: {
+            type: Date,
+        },
+        responseSnapshot: {
+            type: mongoose.Schema.Types.Mixed,
+        },
     },
     {
         timestamps: true,
@@ -78,6 +89,16 @@ revisionRecordSchema.index({
     problem: 1,
     revisionDate: -1,
 });
+
+revisionRecordSchema.index(
+    {user: 1, idempotencyKey: 1},
+    {
+        unique: true,
+        partialFilterExpression: {
+            idempotencyKey: {$type: "string"},
+        },
+    }
+);
 
 const RevisionRecord = mongoose.model(
     "RevisionRecord",

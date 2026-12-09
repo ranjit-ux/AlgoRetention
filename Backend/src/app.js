@@ -5,6 +5,12 @@ import authRoutes from './routes/auth.routes.js';
 import problemRoutes from "./routes/problem.routes.js";
 import revisionRoutes from "./routes/revision.routes.js";
 import dashboardRoutes from "./routes/dashboard.routes.js";
+import brainRoutes from "./routes/brain.routes.js";
+import catalogRoutes from "./routes/catalog.routes.js";
+import preferencesRoutes from "./routes/preferences.routes.js";
+import dailyPlanRoutes from "./routes/dailyPlan.routes.js";
+import brainInteractionRoutes from "./routes/brainInteraction.routes.js";
+import analyticsRoutes from "./routes/analytics.routes.js";
 
 const app = express();
 
@@ -31,5 +37,11 @@ app.use("/api/auth",authRoutes);
 app.use("/api/problems",problemRoutes);
 app.use("/api/revisions",revisionRoutes);
 app.use("/api/dashboard",dashboardRoutes);
+app.use("/api/brain", brainRoutes);
+app.use("/api/brain", brainInteractionRoutes);
+app.use("/api/catalog", catalogRoutes);
+app.use("/api/preferences", preferencesRoutes);
+app.use("/api/daily-plan", dailyPlanRoutes);
+app.use("/api/analytics", analyticsRoutes);
 
 export default app;

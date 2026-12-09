@@ -1,0 +1,131 @@
+
+/* =========================================================
+   LADDR — PREMIUM MICRO-INTERACTIONS
+========================================================= */
+
+:root {
+  --motion-fast: 180ms;
+  --motion-normal: 240ms;
+  --motion-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Primary buttons */
+.laddr-hover-button {
+  transition:
+    transform var(--motion-normal) var(--motion-smooth),
+    box-shadow var(--motion-normal) ease,
+    background-color var(--motion-fast) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .laddr-hover-button:hover {
+    transform: translateY(-2px) scale(1.015);
+    box-shadow: 0 7px 24px rgba(198, 244, 50, 0.13);
+  }
+
+  .laddr-hover-button:active {
+    transform: translateY(0) scale(0.985);
+  }
+}
+
+/* Navigation links */
+.laddr-hover-link {
+  position: relative;
+  transition: color var(--motion-normal) ease;
+}
+
+.laddr-hover-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 1px;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--motion-normal) var(--motion-smooth);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .laddr-hover-link:hover {
+    color: var(--lime);
+  }
+
+  .laddr-hover-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* Feature and list rows */
+.laddr-hover-row {
+  transition:
+    background-color var(--motion-normal) ease,
+    border-color var(--motion-normal) ease,
+    transform var(--motion-normal) var(--motion-smooth);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .laddr-hover-row:hover {
+    background-color: rgba(255, 255, 255, 0.025);
+    border-color: rgba(198, 244, 50, 0.2);
+  }
+}
+
+/* Small icon movement */
+.laddr-hover-icon {
+  transition:
+    transform var(--motion-normal) var(--motion-smooth),
+    color var(--motion-normal) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .laddr-hover-icon:hover {
+    transform: translateY(-2px);
+    color: var(--lime);
+  }
+}
+
+/* Arrow movement */
+.laddr-hover-arrow svg {
+  transition: transform var(--motion-normal) var(--motion-smooth);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .laddr-hover-arrow:hover svg {
+    transform: translate(3px, -2px);
+  }
+}
+
+/* Company selector */
+.laddr-company-option {
+  transition:
+    background-color var(--motion-normal) ease,
+    color var(--motion-normal) ease,
+    border-color var(--motion-normal) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .laddr-company-option:hover {
+    background-color: rgba(198, 244, 50, 0.045);
+    border-color: rgba(198, 244, 50, 0.25);
+  }
+}
+
+/* FAQ accordion */
+.laddr-faq-chevron {
+  transition: transform var(--motion-normal) var(--motion-smooth);
+}
+
+.laddr-faq-chevron[data-open="true"] {
+  transform: rotate(180deg);
+}
+
+/* Accessible keyboard interaction */
+.laddr-hover-button:focus-visible,
+.laddr-hover-row:focus-visible,
+.laddr-company-option:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 4px;
+}
