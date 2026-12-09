@@ -1,0 +1,10 @@
+﻿User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /problems
+Disallow: /revisions
+Disallow: /analytics
+Disallow: /target-companies
+Disallow: /support
+
+Sitemap: https://www.getladdr.in/sitemap.xml
