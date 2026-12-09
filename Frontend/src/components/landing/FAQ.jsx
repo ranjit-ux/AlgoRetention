@@ -4,39 +4,39 @@ import { ArrowUpRight, ChevronDown } from "lucide-react";
 
 const faqs = [
   {
-    question: "What exactly is Laddr?",
+    question: "What is Laddr, and why should I use it?",
     answer:
-      "Laddr is a problem-solving memory and revision platform for developers preparing for coding interviews. It helps you organise solved problems, schedule revisions, track your preparation and explore company-wise question mappings.",
+      "Laddr is a coding problem revision workspace built for developers preparing for technical interviews. It helps you organise problems you've solved, revisit them through spaced repetition, track your recall and understand your preparation. The goal is simple: help you remember what you've already learned instead of constantly solving problems and forgetting them.",
   },
   {
-    question: "How does spaced repetition work in Laddr?",
+    question: "I already use LeetCode. Why do I need Laddr?",
     answer:
-      "Laddr uses an SM-2-based spaced-repetition workflow. You review a problem, provide recall feedback, and the scheduling system uses that feedback to adjust future review intervals.",
+      "LeetCode and similar platforms are great for practising new problems. But solving a problem once doesn't mean you'll remember its approach weeks later or during an interview. Laddr complements your existing practice by helping you organise previously solved problems, schedule revisions and track how well you recall their solutions.",
   },
   {
-    question: "Do I need to solve problems directly on Laddr?",
+    question: "How does Laddr help me remember coding problems?",
     answer:
-      "No. You can solve problems on platforms such as LeetCode or Codeforces and use Laddr to organise the problems and revisit them later.",
+      "Laddr uses an SM-2-based spaced-repetition workflow. When you review a saved problem, you rate your recall using Again, Hard, Good or Easy. Based on your feedback, the scheduler adjusts the next review interval. This helps you revisit problems at planned intervals instead of relying entirely on memory or manual tracking.",
   },
   {
-    question: "Can I save my own approaches and notes?",
+    question: "Do I have to solve problems directly on Laddr?",
     answer:
-      "Yes. Laddr's problem library supports storing your problem-solving information so you can return to your own understanding during future revisions.",
+      "Not at all. Continue solving problems on LeetCode, Codeforces or wherever you prefer. Once you've solved a problem, add it to Laddr to organise your notes, track your revision history and revisit it later. Laddr focuses on what happens after you solve a problem.",
   },
   {
-    question: "Does Laddr support company-wise preparation?",
+    question: "Can I prepare for specific company interviews with Laddr?",
     answer:
-      "Yes. Laddr includes a Target Companies section with company-wise question mappings to help you explore problems associated with different organisations.",
+      "Yes. Laddr includes company-wise question mappings that help you explore coding problems associated with different organisations. You can use these mappings to organise your preparation around target companies. Availability depends on the company-question data present in the catalog.",
   },
   {
-    question: "Is Laddr free?",
+    question: "Will Laddr help me identify my weak areas?",
     answer:
-      "All Laddr features are available free right now. There is no paid plan being promoted at this stage.",
+      "Laddr provides revision and performance insights based on your saved problems and recorded review activity. You can use these insights to understand your recall patterns, monitor your preparation and identify areas that may need more revision. The usefulness of these insights grows as you build your review history.",
   },
   {
-    question: "Who should use Laddr?",
+    question: "Is Laddr free to use?",
     answer:
-      "Laddr is designed for students, competitive programmers and software engineering candidates who solve coding problems and want a more organised way to revisit and retain what they learn.",
+      "Yes. Currently, all Laddr features are available free of charge. There is no paid plan being promoted at this stage. You can explore the platform and build your personal problem revision workflow without a subscription.",
   },
 ];
 
@@ -49,7 +49,6 @@ const FAQ = () => {
       className="bg-[#0b0b0c] px-5 py-24 text-white md:px-10 md:py-32 lg:px-16"
     >
       <div className="mx-auto grid max-w-[1440px] gap-14 md:grid-cols-[0.8fr_1.2fr] md:gap-24">
-        {/* Left column */}
         <div>
           <div className="mb-5 flex items-center gap-3">
             <span className="h-[2px] w-7 bg-[#c6f432]" />
@@ -65,12 +64,12 @@ const FAQ = () => {
           </h2>
 
           <p className="mt-6 max-w-[340px] text-[13px] leading-[1.9] text-white/40">
-            Everything you need to understand how Laddr fits into your
+            Everything you need to know before making Laddr part of your
             problem-solving journey.
           </p>
 
           <a
-            href="mailto:ranjitksingh.079@gmail.com"
+            href="mailto:getladdr@gmail.com"
             className="mt-8 inline-flex items-center gap-2 text-[12px] font-medium text-[#c6f432] transition-all hover:gap-3"
           >
             Still have questions? Contact us
@@ -78,7 +77,6 @@ const FAQ = () => {
           </a>
         </div>
 
-        {/* Right column */}
         <div className="border-t border-white/[0.10]">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;

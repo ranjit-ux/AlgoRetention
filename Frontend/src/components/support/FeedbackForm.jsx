@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Send } from "lucide-react";
 
-const SUPPORT_EMAIL = "ranjitksingh.079@gmail.com";
+const SUPPORT_EMAIL = "getladdr@gmail.com";
 
 const FeedbackForm = () => {
   const [feedback, setFeedback] = useState("");

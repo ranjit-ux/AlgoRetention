@@ -1,6 +1,5 @@
 
 import { ArrowUpRight, Mail } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 const cards = [
   {
@@ -8,24 +7,7 @@ const cards = [
     description: "Send a question, suggestion or bug report.",
     action: "Send an email",
     icon: Mail,
-    href: "mailto:ranjitksingh.079@gmail.com",
-    external: false,
-  },
-  {
-    title: "GitHub",
-    description: "Explore the project or report an issue.",
-    action: "Visit GitHub",
-    icon: FaGithub,
-    href: "https://github.com/ranjit-ux",
-    external: true,
-  },
-  {
-    title: "LinkedIn",
-    description: "Connect with the person building Laddr.",
-    action: "Connect on LinkedIn",
-    icon: FaLinkedin,
-    href: "https://www.linkedin.com/in/ranjit-kumar-singh/",
-    external: true,
+    href: "mailto:getladdr@gmail.com",
   },
 ];
 
@@ -38,11 +20,11 @@ const ContactCards = () => {
         </p>
 
         <h2 className="mt-3 text-2xl font-semibold text-white sm:text-3xl">
-          Choose how to reach us.
+          Reach us.
         </h2>
       </div>
 
-      <div className="grid gap-8 md:grid-cols-3">
+      <div className="grid gap-8">
         {cards.map((card) => {
           const Icon = card.icon;
 
@@ -50,15 +32,10 @@ const ContactCards = () => {
             <a
               key={card.title}
               href={card.href}
-              target={card.external ? "_blank" : undefined}
-              rel={card.external ? "noopener noreferrer" : undefined}
               className="group border-t border-white/15 py-6 transition-colors hover:border-[#c6f432] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c6f432]"
             >
               <div className="flex items-center justify-between">
-                <Icon
-                  size={21}
-                  className="text-[#c6f432]"
-                />
+                <Icon size={21} className="text-[#c6f432]" />
 
                 <ArrowUpRight
                   size={18}

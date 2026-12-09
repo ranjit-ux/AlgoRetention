@@ -47,19 +47,19 @@ const Footer = () => {
 
             <div className="mt-7 flex items-center gap-3">
               {[
-                {
-                  label: "GitHub",
-                  href: "https://github.com/ranjit-ux",
-                  Icon: Code2,
-                },
-                {
-                  label: "LinkedIn",
-                  href: "https://www.linkedin.com/in/ranjit-kumar-singh/",
-                  Icon: BriefcaseBusiness,
-                },
+                // {
+                //   label: "GitHub",
+                //   href: "https://github.com/ranjit-ux",
+                //   Icon: Code2,
+                // },
+                // {
+                //   label: "LinkedIn",
+                //   href: "https://www.linkedin.com/in/ranjit-kumar-singh/",
+                //   Icon: BriefcaseBusiness,
+                // },
                 {
                   label: "Email",
-                  href: "mailto:ranjitksingh.079@gmail.com",
+                  href: "mailto:getladdr@gmail.com",
                   Icon: Mail,
                 },
               ].map(({ label, href, Icon }) => (
@@ -123,7 +123,7 @@ const Footer = () => {
               Questions, feedback or ideas? We'd love to hear from you.
             </p>
             <a
-              href="mailto:ranjitksingh.079@gmail.com"
+              href="mailto:getladdr@gmail.com"
               className="mt-4 inline-flex items-center gap-2 text-[12px] text-[#c6f432]"
             >
               Send an email
