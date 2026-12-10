@@ -157,9 +157,8 @@ const Hero = () => {
             >
               <span className="mt-1 h-12 w-[2px] shrink-0 bg-[#c6f432]" />
               <p className="max-w-[410px] text-[13px] leading-[1.9] text-white/50 sm:text-[14px]">
-                The problems you solve should become knowledge you keep.
-                Organise your practice, revisit solutions with spaced
-                repetition, and build interview readiness over time.
+                Track solved coding problems, revise them with spaced repetition,
+                and prepare for technical interviews without forgetting what you learn.
               </p>
             </div>
 

@@ -121,12 +121,12 @@ const Sidebar = ({
 
   return (
     <div
-      className={`fixed inset-y-0 left-0 z-50 h-screen shrink-0 transition-[width,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:sticky lg:top-0 lg:translate-x-0 ${
+      className={`fixed inset-y-0 left-0 z-50 h-dvh w-[272px] shrink-0 transition-[width,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
         collapsed ? "lg:w-[76px]" : "lg:w-[272px]"
       } ${
         mobileOpen ? "translate-x-0" : "-translate-x-full"
       }`}
-      style={{ width: undefined }}
+      // style={{ width: undefined }}
     >
       <aside
         onMouseEnter={() => setHovered(true)}
@@ -197,7 +197,7 @@ const Sidebar = ({
           aria-label="Close menu"
           className="rounded-lg p-2 text-zinc-500 transition hover:bg-white/[0.06] hover:text-white lg:hidden"
         >
-          <X size={18} />
+          {/* <X size={18} /> */}
         </button>
       </div>
 
